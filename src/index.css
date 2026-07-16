@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+  Vision QC design tokens. Direction: "LTTS control room".
+  Themed to the official LTTS brand blue (#004B88, sampled from the
+  media-kit logo at ltts.com/media-kit) with the white regular logo on it.
+  Deep navy surfaces sit in the same hue lineage, cool white ink, color
+  reserved for meaning: status colors mean state, line colors mean
+  production line, cat colors mean defect class. Nothing else is colored.
+*/
+@theme {
+  /* surfaces, navy scale in the LTTS blue hue (207) */
+  --color-bg: #081621;
+  --color-surface: #0d2030;
+  --color-raised: #142b3e;
+  --color-overlay: #1b3850;
+
+  /* ink, cool white scale */
+  --color-ink: #edf3fa;
+  --color-ink2: #b6c5d6;
+  --color-mute: #7f92a8;
+  --color-faint: #55677c;
+
+  /* hairlines */
+  --color-hairline: rgba(237, 243, 250, 0.09);
+  --color-hairline2: rgba(237, 243, 250, 0.16);
+
+  /* brand: official LTTS media-kit blue; carries the white regular logo */
+  --color-brand: #004b88;
+  /* brand accent: the same hue lifted for legibility on dark surfaces */
+  --color-accent: #358dd4;
+
+  /* line identity: validated pair vs surface #0d1b2e */
+  --color-oreo: #3987e5;
+  --color-chips: #c98500;
+
+  /* status, semantic only, never decorative (validated contrast on dark) */
+  --color-good: #0ca30c;
+  --color-warn: #fab219;
+  --color-serious: #ec835a;
+  --color-critical: #d03b3b;
+
+  /* categorical chart slots, fixed order, validated vs #0d1b2e */
+  --color-cat1: #3987e5;
+  --color-cat2: #199e70;
+  --color-cat3: #c98500;
+  --color-cat4: #008300;
+  --color-cat5: #9085e9;
+
+  /* type roles */
+  --font-display: "Archivo", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  /* quiet scrollbars for the wall monitor */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-overlay) transparent;
+  }
+}
+
+@layer components {
+  /* small caps tracking label used for every panel title and eyebrow */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  /* telemetry number */
+  .tnum {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* pulse strip tick entrance, disabled under reduced motion */
+@keyframes tick-in {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.tick-in {
+  animation: tick-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  transform-origin: bottom;
+}
+
+/* slow reticle sweep for the live camera frame */
+@keyframes sweep-x {
+  from {
+    left: 4%;
+  }
+  to {
+    left: 96%;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick-in,
+  .pulse-dot {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
